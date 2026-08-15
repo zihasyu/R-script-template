@@ -149,7 +149,7 @@ create_grouped_barplot_with_ci <- function(
   }
 
   if(show_data_labels) {
-    p <- p + geom_text(aes(label = round(mean, 1)),
+    p <- p + geom_text(aes(label = sprintf("%.1f", mean)),
                        position = position_dodge(width = dodge_width),
                        vjust = if(data_label_angle == 90) 0.5 else -0.5,
                        hjust = if(data_label_angle == 90) -0.1 else 0.5,

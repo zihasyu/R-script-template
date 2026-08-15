@@ -722,11 +722,11 @@ create_grouped_barplot_with_ci <- function(
     )
   }
   
-  # 数据标签
+  # 数据标签（定位在误差棒顶部之上，避免相交）
   if(show_data_labels) {
-    p <- p + geom_text(aes(label = round(mean, 2)), 
+    p <- p + geom_text(aes(label = sprintf("%.1f", mean), y = ymax),
                        position = position_dodge(width = dodge_width),
-                       vjust = -0.5, size = text_size)
+                       vjust = 0.5, hjust = -0.1, angle = 90, size = text_size)
   }
   
   # 图例设置

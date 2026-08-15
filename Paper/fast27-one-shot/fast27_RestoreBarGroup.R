@@ -114,11 +114,11 @@ create_grouped_barplot_precomputed <- function(
     )
   }
 
-  # 数据标签
+  # 数据标签（定位在误差棒顶部之上，避免相交）
   if(show_data_labels) {
-    p <- p + geom_text(aes(label = round(mean, 2)),
+    p <- p + geom_text(aes(label = sprintf("%.1f", mean), y = ymax),
                        position = position_dodge(width = dodge_width),
-                       vjust = -0.5, size = text_size)
+                       vjust = 0.5, hjust = -0.1, angle = 90, size = text_size)
   }
 
   # 图例设置
@@ -209,16 +209,16 @@ p <- create_grouped_barplot_precomputed(
   width = 20,
   height = 8,
   bar_width = 0.7,
-  text_size = 40,
   x_axis_text_size = 40,
   y_axis_text_size = 40,
   x_label_size = 40,
   y_label_size = 50,
   legend_text_size = 40,
   show_legend = FALSE,
-  show_data_labels = FALSE,
+  show_data_labels = TRUE,
+  text_size = 10,    
   use_arial = TRUE,
-  y_max_multiplier = 1.15,
+  y_max_multiplier = 1.25,
   dodge_width = 0.7,
   group_spacing = 0.8,
   x_text_angle = 20,
