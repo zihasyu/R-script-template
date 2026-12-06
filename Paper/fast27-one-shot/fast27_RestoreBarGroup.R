@@ -196,6 +196,22 @@ for(i in seq_along(custom_group_order)) {
 
 summary_df <- do.call(rbind, summary_list)
 
+# --- 输出平均值和CI95到txt ---
+stats_output <- data.frame(
+  Dataset = summary_df$group,
+  Method = summary_df$bar,
+  Mean = summary_df$mean,
+  CI95 = summary_df$ymax - summary_df$mean,
+  stringsAsFactors = FALSE
+)
+txt_path <- file.path(plot_dir, "fast27_restore_throughput_stats.txt")
+writeLines(
+  c("Dataset\tMethod\tMean\tCI95",
+    apply(stats_output, 1, function(r) paste(r, collapse = "\t"))),
+  txt_path
+)
+cat("已输出统计值:", txt_path, "\n")
+
 # 创建分组柱状图
 p <- create_grouped_barplot_precomputed(
   summary_df = summary_df,

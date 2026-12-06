@@ -53,7 +53,7 @@ plot_tradeoff_dual_y_axis <- function(
   }
 
   # 3. 定义自定义的X轴刻度和标签
-  thresholds_full <- 2^(13:23)  # 扩展至包含 whole-file (∞) 位置
+  thresholds_full <- c(2^(13:22), 2^24)  # 刻度线: 8K到4M + ∞，跳过2^23作为空白间隔
 
   # 4. 创建绘图
   p <- ggplot(data, aes(x = Threshold)) +
@@ -126,7 +126,7 @@ plot_tradeoff_dual_y_axis <- function(
 # ===================================================================
 
 # 定义阈值 (X轴)，与您的数据列数对应
-thresholds <- c(2^(13:22), 2^23)  # 最后一个位置留给 whole-file (∞)，紧跟4M
+thresholds <- c(2^(13:22), 2^24)  # 最后一个位置留给 whole-file (∞)，与4M之间隔一个无刻度的间隔
 
 # --- Linux 数据 ---
 linux_plot_data <- data.frame(
